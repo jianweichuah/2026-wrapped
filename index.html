@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026 Travel Wrapped — Animated Flight Map &amp; Reel Video Maker</title>
+  <meta name="description" content="Turn your 2026 trips and photos into a Full-HD 9:16 animated flight-map Instagram Reel or Story video—100% private and rendered directly in your browser." />
+  <meta property="og:title" content="2026 Travel Wrapped — Flight Map &amp; Reel Video Studio" />
+  <meta property="og:description" content="Create an animated 9:16 flight-map &amp; photo highlights video wrapping up your 2026 travels. 100% private, client-side Full-HD MP4 export." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d131c'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-size='34'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✈</span>
+        <h1 class="brand-title">2026 Travel Wrapped</h1>
+        <span class="brand-subtitle">Animated 9:16 Flight-Map &amp; Reel Studio</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="btnStartBlank" class="btn btn-secondary btn-sm" title="Clear sample trips and start fresh for your 2026">
+          Start Blank
+        </button>
+        <button type="button" id="btnLoadDemo" class="btn btn-ghost btn-sm desktop-only-action" title="Load the 3-trip sample journey">
+          Sample Demo
+        </button>
+        <button type="button" id="btnSaveJson" class="btn btn-ghost btn-sm desktop-only-action" title="Save your project backup file">
+          Save .json
+        </button>
+        <label class="btn btn-ghost btn-sm desktop-only-action" style="margin:0;" title="Restore a saved .json project backup">
+          Load .json
+          <input type="file" id="inputLoadJson" accept="application/json,.json" hidden />
+        </label>
+        <button type="button" id="btnTopExport" class="btn btn-primary btn-sm">
+          Export MP4
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-tabs" aria-label="Studio view switcher">
+    <button type="button" class="mobile-tab-btn active" data-view="edit">1. Edit Trips</button>
+    <button type="button" class="mobile-tab-btn" data-view="preview">2. Preview &amp; Export</button>
+  </nav>
+
+  <main class="workspace" id="workspaceRoot" data-mobile-view="edit">
+    <section class="builder-column" aria-label="Trip and photo storyboard editor">
+      <div class="editorial-intro">
+        <h2>Map every flight, mile &amp; <span class="editorial-serif">memory</span> from your year.</h2>
+        <p>
+          Add your 2026 trips in chronological order, drop in your favorite photos and captions, and export a Full-HD
+          <code>1080×1920</code> MP4 formatted for Instagram Reels, Stories, TikTok, and WhatsApp.
+        </p>
+        <div class="privacy-note">
+          <span aria-hidden="true">🔒</span>
+          <span>100% private &amp; on-device — your photos never leave your phone or computer.</span>
+        </div>
+
+        <div class="mobile-utility-bar">
+          <button type="button" id="btnLoadDemoMobile" class="btn btn-ghost btn-sm">Sample Demo</button>
+          <button type="button" id="btnSaveJsonMobile" class="btn btn-ghost btn-sm">Save .json</button>
+          <label class="btn btn-ghost btn-sm" style="margin:0;">
+            Load .json
+            <input type="file" id="inputLoadJsonMobile" accept="application/json,.json" hidden />
+          </label>
+        </div>
+      </div>
+
+      <div class="stats-strip" aria-label="Journey summary">
+        <div class="stat-item stat-item-hero">
+          <span class="stat-value gold" id="statTotalKm">0 KM</span>
+          <span class="stat-label">Accumulated Distance</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statTrips">0</span>
+          <span class="stat-label">Trips</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statCountries">0</span>
+          <span class="stat-label">Destinations</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statPhotos">0</span>
+          <span class="stat-label">Photos</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statDuration">0:00</span>
+          <span class="stat-label">Reel Length</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Reel Identity &amp; Soundtrack</h3>
+          <span class="panel-hint">Auto-saved locally</span>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="inpReelTitle">Opening Title</label>
+            <input id="inpReelTitle" class="input" type="text" maxlength="44" placeholder="OUR 2026 MEMORIES" />
+          </div>
+          <div class="field">
+            <label for="inpTravelers">Names / Subtitle</label>
+            <input id="inpTravelers" class="input" type="text" maxlength="54" placeholder="e.g. Alex &amp; Sam · Every mile together" />
+          </div>
+
+          <div class="field">
+            <label for="inpHomeCity">Home Base City</label>
+            <div class="city-combobox" id="homeCityCombo">
+              <input id="inpHomeCity" class="input" type="text" autocomplete="off" placeholder="Search any city or airport…" />
+              <div class="city-dropdown" id="homeCityDropdown"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="selPace">Year &amp; Photo Pace</label>
+            <div class="pace-year-row">
+              <input id="inpYearLabel" class="input" type="text" maxlength="8" placeholder="2026" aria-label="Year label" />
+              <select id="selPace" class="select" aria-label="Seconds per photo">
+                <option value="1.25">Fast · 1.25s / photo</option>
+                <option value="1.5">Balanced · 1.5s / photo</option>
+                <option value="1.9">Relaxed · 1.9s / photo</option>
+                <option value="2.4">Cinema · 2.4s / photo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inpClosingBanner">Finale Closing Banner</label>
+            <input id="inpClosingBanner" class="input" type="text" maxlength="58" placeholder="Grateful for Every Memory in 2026!" />
+          </div>
+
+          <div class="field">
+            <label for="selMusicMode">Soundtrack</label>
+            <select id="selMusicMode" class="select">
+              <option value="builtin">Upbeat Anthem — “For Life” (Royalty-Free CC)</option>
+              <option value="custom">Upload My Own Audio (.mp3 / .m4a / .wav)</option>
+              <option value="none">Silent Video (Pick Music in Instagram)</option>
+            </select>
+            <div class="custom-audio-box" id="customAudioBox" style="display:none;">
+              <span id="customAudioName">No custom audio selected</span>
+              <label class="btn btn-secondary btn-sm" style="margin:0;">
+                Choose Audio
+                <input type="file" id="inpCustomAudio" accept="audio/*" hidden />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="trips-header-bar">
+        <h3>Chronological Trips</h3>
+        <button type="button" id="btnAddTripTop" class="btn btn-primary btn-sm">+ Add Trip</button>
+      </div>
+
+      <div id="tripsContainer"></div>
+
+      <div class="bottom-builder-actions">
+        <button type="button" id="btnAddTripBottom" class="btn btn-secondary">+ Add Another Trip</button>
+        <button type="button" id="btnMobileGoPreview" class="btn btn-primary mobile-only-cta">
+          Preview &amp; Export My Video ➔
+        </button>
+      </div>
+    </section>
+
+    <aside class="stage-column" aria-label="Live 9:16 video preview and MP4 export">
+      <div class="stage-shell">
+        <div class="stage-top-meta">
+          <span>Live 9:16 Stage (1080×1920)</span>
+          <span class="timecode-readout" id="timecodeReadout">0:00.0 / 0:00.0</span>
+        </div>
+
+        <div class="canvas-viewport">
+          <canvas id="previewCanvas" width="1080" height="1920"></canvas>
+        </div>
+
+        <div class="stage-transport">
+          <div class="scrubber-row">
+            <input type="range" id="timelineScrubber" class="scrubber" min="0" max="20" step="0.03" value="0" aria-label="Video timeline scrubber" />
+          </div>
+
+          <div class="transport-buttons">
+            <div style="display:flex; gap:6px;">
+              <button type="button" id="btnPlayPause" class="btn btn-secondary btn-sm">▶ Play Preview</button>
+              <button type="button" id="btnRestart" class="btn btn-ghost btn-sm" title="Restart from 0:00">↺</button>
+            </div>
+            <label class="safezone-toggle" title="Preview safe margins for iPhone 17, Pixel 11, and Instagram Reels overlays">
+              <input type="checkbox" id="chkSafeZone" />
+              <span>Safe-Zone Guide</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="export-cta-box">
+          <button type="button" id="btnExportMp4" class="btn btn-primary">
+            ⬇ Export Full-HD MP4 (1080×1920)
+          </button>
+          <div class="export-subnote">
+            Padded for iPhone 17, Pixel 11 &amp; Instagram Reels captions
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      Built for friends &amp; family to wrap up 2026 · All rendering runs locally in your browser via Canvas &amp; WebCodecs.
+    </div>
+    <div>
+      Built-in soundtrack: <em>“For Life”</em> by Trundicho (CC BY-NC) · Global map vectors: Natural Earth.
+    </div>
+  </footer>
+
+  <!-- Full-HD MP4 Export Modal -->
+  <div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal-card">
+      <h3 id="exportModalTitle">Exporting Full-HD Reel…</h3>
+      <p id="exportModalDesc">Encoding 1080×1920 frames directly on your device. Keep this tab active until complete.</p>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="exportProgressBar"></div>
+      </div>
+
+      <div class="progress-stats">
+        <span id="exportFrameStat">Preparing…</span>
+        <span id="exportPctStat">0%</span>
+      </div>
+
+      <div class="modal-actions" id="exportModalActions">
+        <button type="button" id="btnCancelExport" class="btn btn-ghost btn-sm">Cancel</button>
+        <button type="button" id="btnShareVideo" class="btn btn-secondary btn-sm" style="display:none;">Share / Save to Photos</button>
+        <a id="btnDownloadReady" href="#" download="2026_Travel_Wrapped_1080x1920.mp4" class="btn btn-primary btn-sm" style="display:none;">
+          ⬇ Download MP4
+        </a>
+        <button type="button" id="btnCloseExportModal" class="btn btn-ghost btn-sm" style="display:none;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/world_map_data.js"></script>
+  <script src="vendor/mp4-muxer.js"></script>
+  <script src="cities.js"></script>
+  <script src="renderer.js"></script>
+  <script src="exporter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
